@@ -1,0 +1,26 @@
+[
+  {
+    "id": "work-001",
+    "title": "示例作品一:边界",
+    "year": "2026",
+    "medium": "影像装置",
+    "alt": "一件由多块屏幕组成的影像装置,画面呈现流动的光影。",
+    "image": "assets/placeholder.svg",
+    "description": "在这里写作品的创作说明:材料、概念、展陈经历。每段独立成段,屏幕阅读器会逐段朗读。",
+    "tags": ["影像", "装置"],
+    "link": "",
+    "featured": true
+  },
+  {
+    "id": "work-002",
+    "title": "示例作品二:回声",
+    "year": "2025",
+    "medium": "声音艺术",
+    "alt": "声波可视化图像,呈现层叠的波形纹理。",
+    "image": "assets/placeholder.svg",
+    "description": "第二件作品的说明。替换示例内容后,删除或复制此条目即可增减作品。",
+    "tags": ["声音"],
+    "link": "",
+    "featured": false
+  }
+]

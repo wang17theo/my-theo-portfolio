@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="作品图片占位符">
+  <rect width="800" height="600" fill="#F2EEE8"/>
+  <g fill="none" stroke="#D9D4CC" stroke-width="2">
+    <circle cx="400" cy="270" r="70"/>
+    <path d="M330 380 L400 310 L470 380" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="400" y="470" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#8C3A2B">在此放置作品图片</text>
+  <text x="400" y="505" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4A4A4A">替换 works.json 中的 image 字段</text>
+</svg>
