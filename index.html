@@ -21,7 +21,7 @@
         <ul>
           <li><a href="#about">关于</a></li>
           <li><a href="#works">作品</a></li>
-          <li><a href="#writing">写作</a></li>
+          <li><a href="#writing">创作记录</a></li>
           <li><a href="#contact">联系</a></li>
         </ul>
       </nav>
@@ -62,16 +62,19 @@
       </div>
     </section>
 
-    <!-- 写作 -->
+    <!-- 创作记录：按艺术类别分组，组内由近到远 -->
     <section id="writing" class="section" aria-labelledby="writing-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="writing-title" class="section-title">写作</h2>
+          <h2 id="writing-title" class="section-title">创作记录</h2>
           <p class="section-note" id="writing-count" aria-live="polite"></p>
         </div>
-        <ul class="article-list" id="article-list" aria-label="文章列表">
-          <li class="loading-item">正在加载文章……</li>
-        </ul>
+        <div class="category-filter" id="category-filter" role="group" aria-label="按艺术类别筛选">
+          <p class="loading-item">正在加载类别……</p>
+        </div>
+        <div id="article-groups">
+          <p class="loading-item">正在加载创作记录……</p>
+        </div>
       </div>
     </section>
 
