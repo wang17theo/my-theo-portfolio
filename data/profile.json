@@ -1,15 +1,26 @@
 {
-  "name": "你的名字",
-  "nameEn": "Your Name",
-  "title": "跨媒体艺术家",
-  "titleEn": "Transmedia Artist",
-  "intro": "你好,我是[你的名字],一名跨媒体艺术家。我的创作穿梭于影像、装置与声音之间,关注感知的边界。这里是我的作品档案与写作集合。",
-  "email": "hello@example.com",
-  "location": "中国",
+  "name": "王泽宇（Theo）",
+  "nameEn": "Theo Wang",
+  "title": "跨界艺术家",
+  "titleEn": "Interdisciplinary Artist",
+  "intro": "你好,我是王泽宇（Theo）,一名跨界艺术家。我的创作穿梭于影像、装置与声音之间,关注具身认知的边界。这里是我的作品档案与近期行动。",
+  "email": "theo_w@163.com",
+  "wechat": "zy159195",
   "socials": [
-    { "label": "Instagram", "url": "https://instagram.com/yourhandle" },
-    { "label": "小红书", "url": "https://www.xiaohongshu.com/user/yourhandle" },
-    { "label": "哔哩哔哩", "url": "https://space.bilibili.com/yourid" }
+    {
+      "label": "哔哩哔哩",
+      "labelKey": "socialBilibili",
+      "url": "https://space.bilibili.com/648684259?spm_id_from=333.1007.0.0"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@隐形存在"
+    },
+    {
+      "label": "微信公众号：辗转行休",
+      "labelKey": "socialWechat",
+      "url": "https://mp.weixin.qq.com/mp/homepage?__biz=MzIzNTE4NjU2OQ==&hid=8&sn=d0a8e1c07fec84c0b67344844577e52b&scene=18"
+    }
   ],
   "footerNote": "本站点遵循无障碍标准构建,支持键盘导航与屏幕阅读器。"
 }
