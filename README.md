@@ -27,7 +27,7 @@ portfolio/
 ├── data/
 │   ├── profile.json        个人信息:名字、简介、邮箱、社交链接
 │   ├── works.json          作品列表
-│   └── articles.json       文章列表
+│   └── articles.json       创作记录(含艺术类别与标签)
 ├── works/                  放本地作品素材(图片)
 ├── tools/
 │   ├── add_work.py         本地素材自动排版工具
@@ -159,6 +159,21 @@ python tools/import_articles.py --url "https://example.com/post/1" --source "知
 
 如果某篇文章缺原文链接,手动打开 `data/articles.json` 补上 `url` 字段。
 
+### 创作记录的类别与标签
+
+主页的"创作记录"按 `category` 字段分门别类展示,每个类别内按日期由近到远排列。当前类别:
+
+- 行为与表演
+- 实验创作与装置
+- 声音与触感
+- 工作坊与共创
+- 展览与展讯
+- 影像与文字
+
+每条记录还有 `tags` 数组,放具体的艺术类别标签,例如"行为艺术""触觉艺术""口述影像""无障碍艺术"。
+
+从公众号或 RSS 导入的记录,如果需要归类,告诉我标题和你想放的类别,我帮你写进 `articles.json`。没有 `category` 的条目会归入"其他"类别。
+
 ---
 
 ## 七、如何找到某个平台的 RSS 地址
@@ -186,15 +201,15 @@ python tools/import_articles.py --url "https://example.com/post/1" --source "知
 
 改完文件后,需要推送到 GitHub 才会在线上生效。两种路径:
 
-### 路径 A:让我帮你推送
+### 路径 A:让我帮你推送(推荐)
 
-直接告诉我"把作品集推到 GitHub",我会用已连接的 GitHub 工具推送到 main 分支。
+直接告诉我"把作品集推到 GitHub",我会用已连接的 GitHub 工具更新仓库 `my-theo-portfolio` 的文件。你不用敲任何命令。
 
 ### 路径 B:一键推送脚本(推荐手动方式)
 
 为你准备了一个屏幕阅读器友好的推送脚本。它会逐步朗读每一步的进度,失败时明确说明原因。
 
-前提:先在 GitHub 网页上创建一个空仓库(名字自定,如 `my-portfolio`),并确认电脑已安装 Git、已配置登录凭据。
+前提:先在 GitHub 网页上创建一个空仓库(名字自定,如 `my-theo-portfolio`),并确认电脑已安装 Git、已配置登录凭据。
 
 打开终端,进入 portfolio 目录,运行:
 
@@ -205,7 +220,7 @@ python tools/push_to_github.py 你的用户名 仓库名
 示例:
 
 ```
-python tools/push_to_github.py wang17theo my-portfolio
+python tools/push_to_github.py wang17theo my-theo-portfolio
 ```
 
 脚本会自动完成初始化、提交、关联远程、推送。成功后会告诉你站点地址。
