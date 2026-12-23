@@ -23,6 +23,7 @@ portfolio/
 ├── assets/
 │   ├── css/style.css       样式(一般不用动)
 │   ├── js/app.js           渲染逻辑(一般不用动)
+│   ├── logo.svg            个人标志
 │   └── placeholder.svg     图片占位符
 ├── data/
 │   ├── profile.json        个人信息:名字、简介、邮箱、微信号、社交链接
@@ -175,11 +176,13 @@ python tools/import_articles.py --url "https://example.com/post/1" --source "知
 主页的"创作记录"按 `category` 字段分门别类展示,每个类别内按日期由近到远排列。当前类别:
 
 - 行为与表演
-- 实验创作与装置
-- 声音与触感
+- 触觉与装置
+- 声音与影像
+- 实验创作与文字
 - 工作坊与共创
 - 展览与展讯
-- 影像与文字
+
+分类切换按钮按上述顺序排列,"全部"按钮排在最后。修改类别时需同步更新 `data/i18n.json` 中各语言的 `categories` 映射与 `assets/js/app.js` 中的 `CATEGORY_ORDER`。
 
 每条记录还有 `tags` 数组,放具体的艺术类别标签,例如"行为艺术""触觉艺术""口述影像""无障碍艺术"。
 
