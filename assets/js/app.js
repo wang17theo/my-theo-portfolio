@@ -284,14 +284,14 @@
     });
   }
 
-  // 艺术类别的固定呈现顺序(按创作脉络)
+  // 艺术类别的固定呈现顺序(按创作脉络)，"全部"按钮固定排在最后
   var CATEGORY_ORDER = [
     "行为与表演",
-    "实验创作与装置",
-    "声音与触感",
+    "触觉与装置",
+    "声音与影像",
+    "实验创作与文字",
     "工作坊与共创",
-    "展览与展讯",
-    "影像与文字"
+    "展览与展讯"
   ];
 
   // 同日排序:上篇在上、下篇在下
@@ -339,7 +339,7 @@
 
     setText("writing-count", t("articlesCount", { n: sorted.length, m: cats.length }));
 
-    // 筛选按钮：全部 + 各类别
+    // 筛选按钮：各类别按固定顺序，全部排最后
     function selectCategory(cat) {
       var buttons = filterBar.querySelectorAll("button");
       buttons.forEach(function (btn) {
@@ -359,13 +359,6 @@
         : t("articlesFilteredOne", { n: shown, cat: catName(cat) }));
     }
 
-    var allBtn = el("button", "cat-btn is-active", t("allCategory") + "（" + sorted.length + "）");
-    allBtn.type = "button";
-    allBtn.setAttribute("data-category", "全部");
-    allBtn.setAttribute("aria-pressed", "true");
-    allBtn.addEventListener("click", function () { selectCategory("全部"); });
-    filterBar.appendChild(allBtn);
-
     cats.forEach(function (cat) {
       var btn = el("button", "cat-btn", catName(cat) + "（" + buckets[cat].length + "）");
       btn.type = "button";
@@ -374,6 +367,13 @@
       btn.addEventListener("click", function () { selectCategory(cat); });
       filterBar.appendChild(btn);
     });
+
+    var allBtn = el("button", "cat-btn is-active", t("allCategory") + "（" + sorted.length + "）");
+    allBtn.type = "button";
+    allBtn.setAttribute("data-category", "全部");
+    allBtn.setAttribute("aria-pressed", "true");
+    allBtn.addEventListener("click", function () { selectCategory("全部"); });
+    filterBar.appendChild(allBtn);
 
     // 每个类别一个分组，组内已按日期由近到远
     cats.forEach(function (cat, idx) {
