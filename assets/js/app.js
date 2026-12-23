@@ -151,50 +151,154 @@
     });
   }
 
-  // 渲染文章列表
+  // 艺术类别的固定呈现顺序(按创作脉络)
+  var CATEGORY_ORDER = [
+    "行为与表演",
+    "实验创作与装置",
+    "声音与触感",
+    "工作坊与共创",
+    "展览与展讯",
+    "影像与文字"
+  ];
+
+  // 同日排序:上篇在上、下篇在下
+  function partRank(title) {
+    var t = String(title || "");
+    if (t.indexOf("上篇") >= 0 || t.indexOf("（上）") >= 0 || t.indexOf("(上)") >= 0) return 0;
+    if (t.indexOf("下篇") >= 0 || t.indexOf("（下）") >= 0 || t.indexOf("(下)") >= 0) return 1;
+    return 2;
+  }
+
+  function byDateDesc(a, b) {
+    var cmp = String(b.date || "").localeCompare(String(a.date || ""));
+    if (cmp !== 0) return cmp;
+    return partRank(a.title) - partRank(b.title);
+  }
+
+  // 渲染创作记录：按类别分组，组内由近到远，支持类别筛选
   function renderArticles(articles) {
-    var list = document.getElementById("article-list");
+    var filterBar = document.getElementById("category-filter");
+    var groupsBox = document.getElementById("article-groups");
     var count = document.getElementById("writing-count");
-    list.replaceChildren();
+    filterBar.replaceChildren();
+    groupsBox.replaceChildren();
+
     if (!Array.isArray(articles) || articles.length === 0) {
-      list.appendChild(el("li", "empty-item", "暂无文章。"));
+      groupsBox.appendChild(el("p", "empty-item", "暂无创作记录。"));
       setText("writing-count", "");
       return;
     }
-    setText("writing-count", "共 " + articles.length + " 篇");
 
-    // 按日期倒序
-    var sorted = articles.slice().sort(function (a, b) {
-      return String(b.date || "").localeCompare(String(a.date || ""));
+    var sorted = articles.slice().sort(byDateDesc);
+
+    // 归类，未知类别归入"其他"
+    var buckets = {};
+    sorted.forEach(function (a) {
+      var cat = a.category || "其他";
+      if (!buckets[cat]) buckets[cat] = [];
+      buckets[cat].push(a);
     });
 
-    sorted.forEach(function (a) {
-      var li = el("li", "article-item");
-      var h3 = el("h3", "article-title");
-      if (a.url) {
-        var link = el("a", null, a.title || "未命名文章");
-        link.href = a.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.setAttribute("aria-label", (a.title || "文章") + "(在新窗口打开)");
-        h3.appendChild(link);
-      } else {
-        h3.textContent = a.title || "未命名文章";
-      }
-      li.appendChild(h3);
+    var cats = CATEGORY_ORDER.filter(function (c) { return buckets[c] && buckets[c].length; });
+    Object.keys(buckets).forEach(function (c) {
+      if (cats.indexOf(c) < 0) cats.push(c);
+    });
 
-      var meta = el("p", "article-meta");
-      if (a.date) meta.appendChild(el("span", "date", a.date));
-      if (a.source) meta.appendChild(el("span", "source", a.source));
-      if (a.readingTime) meta.appendChild(el("span", "reading", "约 " + a.readingTime));
-      li.appendChild(meta);
+    setText("writing-count", "共 " + sorted.length + " 条记录，分 " + cats.length + " 类");
 
-      if (a.excerpt) li.appendChild(el("p", "article-excerpt", a.excerpt));
+    // 筛选按钮：全部 + 各类别
+    function selectCategory(cat) {
+      var buttons = filterBar.querySelectorAll("button");
+      buttons.forEach(function (btn) {
+        var active = btn.getAttribute("data-category") === cat;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.className = active ? "cat-btn is-active" : "cat-btn";
+      });
+      var groups = groupsBox.querySelectorAll(".category-group");
+      var shown = 0;
+      groups.forEach(function (g) {
+        var visible = (cat === "全部") || (g.getAttribute("data-category") === cat);
+        g.hidden = !visible;
+        if (visible) shown += Number(g.getAttribute("data-count") || 0);
+      });
+      setText("writing-count", "显示 " + shown + " 条记录" + (cat === "全部" ? "，共 " + cats.length + " 类" : "，类别：" + cat));
+    }
 
-      if (!a.url) {
-        li.appendChild(el("p", "no-link-hint", "导入后请在 articles.json 中补充原文链接。"));
-      }
-      list.appendChild(li);
+    var allBtn = el("button", "cat-btn is-active", "全部（" + sorted.length + "）");
+    allBtn.type = "button";
+    allBtn.setAttribute("data-category", "全部");
+    allBtn.setAttribute("aria-pressed", "true");
+    allBtn.addEventListener("click", function () { selectCategory("全部"); });
+    filterBar.appendChild(allBtn);
+
+    cats.forEach(function (cat) {
+      var btn = el("button", "cat-btn", cat + "（" + buckets[cat].length + "）");
+      btn.type = "button";
+      btn.setAttribute("data-category", cat);
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", function () { selectCategory(cat); });
+      filterBar.appendChild(btn);
+    });
+
+    // 每个类别一个分组，组内已按日期由近到远
+    cats.forEach(function (cat, idx) {
+      var group = el("section", "category-group");
+      group.setAttribute("data-category", cat);
+      group.setAttribute("data-count", String(buckets[cat].length));
+      var headingId = "cat-heading-" + idx;
+      group.setAttribute("aria-labelledby", headingId);
+
+      var h3 = el("h3", "category-group-title");
+      h3.id = headingId;
+      h3.appendChild(el("span", null, cat));
+      h3.appendChild(el("span", "category-group-count", buckets[cat].length + " 条"));
+      group.appendChild(h3);
+
+      var list = el("ul", "article-list");
+      buckets[cat].forEach(function (a) {
+        var li = el("li", "article-item");
+        var h4 = el("h4", "article-title");
+        if (a.url) {
+          var link = el("a", null, a.title || "未命名记录");
+          link.href = a.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.setAttribute("aria-label", (a.title || "记录") + "(在新窗口打开)");
+          h4.appendChild(link);
+        } else {
+          h4.textContent = a.title || "未命名记录";
+        }
+        li.appendChild(h4);
+
+        var meta = el("p", "article-meta");
+        if (a.date) meta.appendChild(el("span", "date", a.date));
+        if (a.source) meta.appendChild(el("span", "source", a.source));
+        if (a.readingTime) meta.appendChild(el("span", "reading", "约 " + a.readingTime));
+        li.appendChild(meta);
+
+        if (Array.isArray(a.tags) && a.tags.length) {
+          var tags = el("ul", "tag-list");
+          tags.setAttribute("aria-label", "艺术类别标签");
+          a.tags.forEach(function (t) { tags.appendChild(el("li", "tag", t)); });
+          li.appendChild(tags);
+        }
+
+        if (a.excerpt) li.appendChild(el("p", "article-excerpt", a.excerpt));
+
+        if (a.url) {
+          var readLink = el("a", "work-link article-read-link", "阅读原文 →");
+          readLink.href = a.url;
+          readLink.target = "_blank";
+          readLink.rel = "noopener noreferrer";
+          readLink.setAttribute("aria-label", (a.title || "记录") + "，阅读原文(在新窗口打开)");
+          li.appendChild(readLink);
+        } else {
+          li.appendChild(el("p", "no-link-hint", "导入后请在 articles.json 中补充原文链接。"));
+        }
+        list.appendChild(li);
+      });
+      group.appendChild(list);
+      groupsBox.appendChild(group);
     });
   }
 
