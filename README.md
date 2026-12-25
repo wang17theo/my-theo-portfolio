@@ -20,6 +20,7 @@
 ```
 portfolio/
 ├── index.html              主页
+├── CNAME                   自定义域名声明(内容为 theo17.top,不要删除)
 ├── assets/
 │   ├── css/style.css       样式(一般不用动)
 │   ├── js/app.js           渲染逻辑(一般不用动)
@@ -258,6 +259,12 @@ git push -u origin main
 ### 最后一步:启用 Pages
 
 无论用哪条路径,推送后都要到 GitHub 仓库设置里,找到 Pages,源选择 `main` 分支,保存。几分钟后访问 `https://你的用户名.github.io/仓库名/` 即可看到。
+
+### 自定义域名 theo17.top
+
+仓库根目录的 `CNAME` 文件写有 `theo17.top`,这是自定义域名的声明。**任何情况下都不要删除或覆盖这个文件**,否则自定义域会立即失效。
+
+域名在 GNAME 购买,解析由 GNAME 默认 DNS 管理。GitHub 仓库的 Settings → Pages → Custom domain 里填 `theo17.top` 并保存,再勾选 Enforce HTTPS;GNAME 侧把 `@` 的 A 记录指向 GitHub Pages 的四个 IP,并给 `www` 加一条指向 `wang17theo.github.io` 的 CNAME 记录。具体记录值以对话中给出的配置表为准。
 
 ---
 
