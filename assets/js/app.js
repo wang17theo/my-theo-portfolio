@@ -161,11 +161,16 @@
     setText("brand-name", lp.name || "作品集");
     setText("hero-kicker", lp.title || t("heroKicker"));
     setText("hero-title", t("heroTitle"));
-    setText("hero-lead", lp.intro || t("heroLead"));
+    setText("hero-lead", t("heroLead"));
 
     var about = document.getElementById("about-content");
     about.replaceChildren();
-    if (lp.intro) about.appendChild(el("p", null, lp.intro));
+    if (lp.intro) {
+      String(lp.intro).split(/\n\s*\n/).forEach(function (para) {
+        var text = para.trim();
+        if (text) about.appendChild(el("p", null, text));
+      });
+    }
 
     var contact = document.getElementById("contact-content");
     contact.replaceChildren();
