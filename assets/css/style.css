@@ -14,7 +14,8 @@
   --font-serif: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
   --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
 
-  --container: 72ch;
+  /* 页面骨架宽度;正文行宽另由 .prose p 的 70ch 独立控制 */
+  --container: 1160px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -456,9 +457,6 @@ img { max-width: 100%; height: auto; display: block; }
 .footer-inner p { margin: 0; }
 
 /* ========== 响应式 —— 4 个断点 ========== */
-@media (max-width: 1024px) {
-  :root { --container: 68ch; }
-}
 @media (max-width: 768px) {
   .work-grid { grid-template-columns: 1fr; gap: var(--space-12); }
   .work-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -490,9 +488,4 @@ img { max-width: 100%; height: auto; display: block; }
   .category-group-title { border-bottom-color: Highlight; }
   .skip-link:focus, :focus-visible { outline: 3px solid Highlight; }
   .accent, .text-link, .work-link { color: LinkText; }
-}
-
-/* ========== 无障碍:用户样式表大字体/缩放 ========== */
-@media (min-width: 1600px) {
-  :root { --container: 76ch; }
 }
