@@ -127,6 +127,9 @@
     document.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
       node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria")));
     });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (node) {
+      node.setAttribute("alt", t(node.getAttribute("data-i18n-alt")));
+    });
 
     var select = document.getElementById("lang-select");
     if (select) select.value = locale;
