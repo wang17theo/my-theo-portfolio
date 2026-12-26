@@ -53,7 +53,9 @@
         "missingUrlHint": "导入后请在 articles.json 中补充原文链接。",
         "footerBuilt": "以无障碍为标准构建",
         "langLabel": "选择语言",
-        "langChanged": "页面语言已切换为：{lang}"
+        "langChanged": "页面语言已切换为：{lang}",
+        "workGalleryLabel": "展览图像",
+        "workArticleLink": "阅读相关报道 →"
       },
       "categories": {
         "行为与表演": "行为与表演",
@@ -117,7 +119,9 @@
         "missingUrlHint": "匯入後請在 articles.json 中補上原文連結。",
         "footerBuilt": "以無障礙為標準建置",
         "langLabel": "選擇語言",
-        "langChanged": "頁面語言已切換為：{lang}"
+        "langChanged": "頁面語言已切換為：{lang}",
+        "workGalleryLabel": "展覽圖像",
+        "workArticleLink": "閱讀相關報道 →"
       },
       "profile": {
         "title": "跨界藝術家",
@@ -186,7 +190,9 @@
         "missingUrlHint": "Add the original link in articles.json after importing.",
         "footerBuilt": "Built to accessibility standards",
         "langLabel": "Select language",
-        "langChanged": "Page language changed to: {lang}"
+        "langChanged": "Page language changed to: {lang}",
+        "workGalleryLabel": "Exhibition images",
+        "workArticleLink": "Read related coverage →"
       },
       "profile": {
         "name": "Wang Zeyu (Theo)",
@@ -256,7 +262,9 @@
         "missingUrlHint": "取り込み後に articles.json で原文リンクを補ってください。",
         "footerBuilt": "アクセシビリティを基準に構築",
         "langLabel": "言語を選択",
-        "langChanged": "表示言語を切り替えました：{lang}"
+        "langChanged": "表示言語を切り替えました：{lang}",
+        "workGalleryLabel": "展示画像",
+        "workArticleLink": "関連記事を読む →"
       },
       "profile": {
         "name": "王沢宇（Theo）",
@@ -326,7 +334,9 @@
         "missingUrlHint": "가져온 뒤 articles.json에서 원문 링크를 추가해 주세요.",
         "footerBuilt": "접근성 기준으로 제작됨",
         "langLabel": "언어 선택",
-        "langChanged": "페이지 언어가 변경되었습니다: {lang}"
+        "langChanged": "페이지 언어가 변경되었습니다: {lang}",
+        "workGalleryLabel": "전시 이미지",
+        "workArticleLink": "관련 기사 읽기 →"
       },
       "profile": {
         "name": "왕저위(Theo)",

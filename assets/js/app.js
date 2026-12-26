@@ -232,18 +232,23 @@
       var article = el("article", null);
       article.setAttribute("aria-labelledby", "work-title-" + w.id);
 
-      // 媒体区
-      var media = el("div", "work-media");
-      var img = document.createElement("img");
-      img.src = w.image || "assets/placeholder.svg";
-      // alt 是必填的无障碍字段;缺失时用标题兜底,绝不留空
-      img.alt = w.alt || (w.title ? t("imageFallbackAlt", { title: w.title }) : t("imageGenericAlt"));
-      img.loading = "lazy";
-      img.addEventListener("error", function () {
-        // 图片加载失败:用可见文字替代,保证信息不丢失
-        media.replaceChildren(el("p", "no-link-hint", t("imageUnavailable") + img.alt));
-      });
-      media.appendChild(img);
+      // 图片创建:alt 必填,失败时以可见文字替代,保证信息不丢失
+      function makeImage(src, alt) {
+        var img = document.createElement("img");
+        img.src = src;
+        img.alt = alt || (w.title ? t("imageFallbackAlt", { title: w.title }) : t("imageGenericAlt"));
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.addEventListener("error", function () {
+          var holder = img.parentNode;
+          if (holder) holder.replaceChildren(el("p", "no-link-hint", t("imageUnavailable") + img.alt));
+        });
+        return img;
+      }
+
+      // 主图区;竖幅作品使用 contain 保留完整画面,不裁切
+      var media = el("div", "work-media" + (w.imageFit === "contain" ? " work-media--contain" : ""));
+      media.appendChild(makeImage(w.image || "assets/placeholder.svg", w.alt));
       article.appendChild(media);
 
       // 元信息
@@ -257,8 +262,25 @@
       h3.id = "work-title-" + w.id;
       article.appendChild(h3);
 
-      // 描述
-      if (w.description) article.appendChild(el("p", "desc", w.description));
+      // 描述:按空行拆段,读屏可逐段朗读
+      if (w.description) {
+        String(w.description).split(/\n\s*\n/).forEach(function (para) {
+          var txt = para.trim();
+          if (txt) article.appendChild(el("p", "desc", txt));
+        });
+      }
+
+      // 展览与创作过程图像:全部带独立 alt,顺序呈现,不依赖鼠标交互
+      if (Array.isArray(w.gallery) && w.gallery.length) {
+        var gal = el("ul", "work-gallery");
+        gal.setAttribute("aria-label", t("workGalleryLabel"));
+        w.gallery.forEach(function (item) {
+          var li = el("li", "work-gallery-item");
+          li.appendChild(makeImage(item.src, item.alt));
+          gal.appendChild(li);
+        });
+        article.appendChild(gal);
+      }
 
       // 标签
       if (Array.isArray(w.tags) && w.tags.length) {
@@ -272,7 +294,7 @@
 
       // 详情链接
       if (w.link) {
-        var a = el("a", "work-link", t("workDetail"));
+        var a = el("a", "work-link", w.linkType === "article" ? t("workArticleLink") : t("workDetail"));
         a.href = w.link;
         if (/^https?:/.test(w.link)) {
           a.target = "_blank";

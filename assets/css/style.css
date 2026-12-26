@@ -258,6 +258,27 @@ img { max-width: 100%; height: auto; display: block; }
   height: 100%;
   object-fit: cover;
 }
+.work-media--contain img { object-fit: contain; }
+.work-gallery {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.work-gallery-item {
+  aspect-ratio: 4 / 3;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.work-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .work-meta {
   display: flex;
   align-items: baseline;
@@ -440,12 +461,14 @@ img { max-width: 100%; height: auto; display: block; }
 }
 @media (max-width: 768px) {
   .work-grid { grid-template-columns: 1fr; gap: var(--space-12); }
+  .work-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { padding-block: var(--space-16) var(--space-12); }
   .header-inner { padding-block: var(--space-4); }
 }
 @media (max-width: 480px) {
   body { font-size: 16px; }
   .site-nav ul { gap: var(--space-4); }
+  .work-gallery { grid-template-columns: 1fr; }
   .section { padding-block: var(--space-12); }
 }
 
@@ -461,7 +484,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* ========== 无障碍:Windows 高对比度 / 强制颜色模式 ========== */
 @media (forced-colors: active) {
-  .work-media, .tag, .site-header, .cat-btn, .lang-select { border: 1px solid CanvasText; }
+  .work-media, .work-gallery-item, .tag, .site-header, .cat-btn, .lang-select { border: 1px solid CanvasText; }
   .lang-select { background: Canvas; color: CanvasText; }
   .cat-btn.is-active { background: Highlight; color: HighlightText; }
   .category-group-title { border-bottom-color: Highlight; }
