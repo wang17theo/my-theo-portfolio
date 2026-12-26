@@ -121,7 +121,7 @@
       },
       "profile": {
         "title": "跨界藝術家",
-        "intro": "你好，我是王澤宇（Theo），一名跨界藝術家。我的創作穿梭於影像、裝置與聲音之間，關注具身認知的邊界。這裡是我的作品檔案與近期行動。",
+        "intro": "王澤宇（Theo），生於1995 年，廣東潮汕人，現居廣州與佛山。\n\n早年從事盲人推拿工作，後加入展融文化草根公益機構，推動殘障平權、支持視障人群並推廣口述影像。2020 年加入觸覺藝術小組觸目 Tactileye，開始圍繞身體與非視覺感官進行實驗創作。\n\n創作橫跨互動裝置、肢體表演、聲音、影像、寫作與共融工作坊，主題涉及身體受限、社會性別、具身認知、職業困境與「視而不見」的現象。2023 年發起「理當別論」創作計劃，記錄自己與身邊視障朋友的生活。作品常以觸摸、聆聽與對話邀請觀眾參與，把無障礙實踐融進創作本身。\n\n2025 年與編舞家二高（何其沃）聯合創作多媒體互動表演《躲貓貓》，於香港大館第七屆「無限亮」藝術節演出，並首次將口述影像從幕後帶進表演現場。作品曾在香港大館、杭州天目里美術館、廣州扉美術館、廣州春陽台、廣州前台 osf 空間及橫濱三年展等機構展演。他亦擔任口述影像志願顧問，持續參與藝術通達與共融藝術工作坊。",
         "footerNote": "本站台遵循無障礙標準建置，支援鍵盤導覽與螢幕閱讀器。"
       },
       "categories": {
@@ -191,7 +191,7 @@
       "profile": {
         "name": "Wang Zeyu (Theo)",
         "title": "Interdisciplinary Artist",
-        "intro": "Hello, I am Wang Zeyu (Theo), an interdisciplinary artist. My practice moves between moving image, installation, and sound, attending to the boundaries of embodied cognition. This is my archive of works and recent actions.",
+        "intro": "Wang Zeyu (Theo), born in 1995, is from Chaoshan, Guangdong, and now lives in Guangzhou and Foshan.\n\nHe first worked as a blind massage therapist, then joined Zhanrong Culture, a grassroots organisation advocating for disability rights, support for blind and partially sighted people, and the promotion of audio description. In 2020 he joined Tactileye, an art collective exploring touch and the body, and began making experimental work centred on the body and non-visual senses.\n\nHis practice spans interactive installation, physical performance, sound, moving image, writing and inclusive workshops. Recurring themes include bodily constraints, social gender, embodied cognition, occupational exclusion and the phenomenon of what goes unseen. In 2023 he initiated the \"Lidang Bielun\" (理当别论) project, documenting his own life and the lives of blind friends around him. His works often invite audiences to participate through touch, listening and conversation, making accessibility part of the artistic practice itself.\n\nIn 2025 he co-created the multimedia interactive performance Hide and Seek with choreographer Ergao (He Qiwo), presented at the 7th No Limits Arts Festival at Tai Kwun in Hong Kong, China, where audio description was brought from backstage into the performance for the first time. His work has also been shown at Tai Kwun, TIANMULI Art Museum in Hangzhou, Fei Art Museum and Chunyangtai in Guangzhou, Front Desk osf in Guangzhou, and the Yokohama Triennale. He also serves as a volunteer audio description advisor and continues to take part in arts accessibility work and inclusive art workshops.",
         "footerNote": "This site follows accessibility standards and supports keyboard navigation and screen readers."
       },
       "categories": {
@@ -261,7 +261,7 @@
       "profile": {
         "name": "王沢宇（Theo）",
         "title": "横断的アーティスト",
-        "intro": "こんにちは、王沢宇（Theo）です。映像・インスタレーション・音のあいだで、具身認知の境界に関心を持ちながら制作しています。ここは作品アーカイブと最近の活動の記録です。",
+        "intro": "王沢宇（Theo）、1995年生まれ、広東省潮汕出身。現在は広州と仏山に在住しています。\n\n当初は視覚障害者のマッサージ（推拿）に従事し、のちに草の根公益団体「展融文化」に加わり、障害者の権利、視覚障害者支援、音声解説（オーディオディスクリプション）の普及に取り組んできました。2020年には触覚アート集団「触目 Tactileye」に参加し、身体と非視覚的感覚をめぐる実験的な創作を始めました。\n\n創作はインタラクティブ・インスタレーション、身体パフォーマンス、音、映像、執筆、共創ワークショップへと広がり、身体の制約、社会性別、具身認知、職業的困難、「見えていないもの」といったテーマを扱います。2023年には「理当別論（Lidang Bielun）」創作プロジェクトを立ち上げ、自身と身近な視覚障害者の暮らしを記録しています。作品は触れること、聴くこと、対話を通じて観客の参加を促し、アクセシビリティを創作そのものの一部として組み込んでいます。\n\n2025年には振付家・二高（何其沃）とともにマルチメディア参加型パフォーマンス『かくれんぼ（Hide and Seek）』を共同制作し、中国・香港の大館で開催された第7回「無限亮（No Limits）」アートフェスティバルで上演しました。同作で、それまで舞台裏の支援だった音声解説を初めて舞台上へ持ち込みました。作品は大館のほか、杭州天目里美術館、広州扉美術館、広州春陽台、広州前台 osf スペース、横浜トリエンナーレなどで展示・上演されています。また音声解説のボランティア顧問として、芸術アクセシビリティと共創ワークショップに継続的に携わっています。",
         "footerNote": "このサイトはアクセシビリティ基準に従い、キーボード操作とスクリーンリーダーに対応しています。"
       },
       "categories": {
@@ -331,7 +331,7 @@
       "profile": {
         "name": "왕저위(Theo)",
         "title": "탈장르 아티스트",
-        "intro": "안녕하세요, 왕저위(Theo)입니다. 영상, 설치, 소리 사이를 오가며 체화된 인지의 경계에 관심을 두고 작업하는 아티스트입니다. 이곳은 작품 아카이브와 최근 활동 기록입니다.",
+        "intro": "왕저위(Theo)는 1995년생으로 광둥 차오산 출신이며, 현재 광저우와 포산에 거주합니다.\n\n초기에는 시각장애인 안마(투이나) 일을 했으며, 이후 풀뿌리 공익 기관 '잔룽 문화(Zhanrong Culture)'에 합류해 장애인 권리 신장, 시각장애인 지원, 화면 해설(audio description) 보급에 힘써 왔습니다. 2020년에는 촉각 예술 그룹 '촉목 Tactileye'에 참여하며 신체와 비시각적 감각을 중심으로 한 실험적 창작을 시작했습니다.\n\n작업은 인터랙티브 설치, 신체 퍼포먼스, 소리, 영상, 글쓰기, 포용적 워크숍을 아우르며, 신체의 제약, 사회적 성별, 체화된 인지, 직업적 곤란, '보이지 않는 것' 등의 주제를 다룹니다. 2023년에는 '리당별론(Lidang Bielun)' 창작 프로젝트를 시작해 자신과 주변 시각장애 친구들의 일상을 기록했습니다. 작품은 만짐, 듣기, 대화를 통해 관객의 참여를 이끌며, 접근성을 창작 그 자체의 일부로 삼습니다.\n\n2025년에는 안무가 어가오(허치워)와 함께 멀티미디어 인터랙티브 공연 『숨바꼭질(Hide and Seek)』을 공동 창작해 중국 홍콩 타이쿤(Tai Kwun)에서 열린 제7회 '무한량(No Limits)' 예술제에 올렸으며, 무대 뒤의 지원이던 화면 해설을 처음으로 공연 현장 앞으로 가져왔습니다. 작품은 타이쿤 외에도 항저우 톈무리 미술관, 광저우 페이 미술관, 광저우 춘양타이, 광저우 프론트 데스크 osf 공간, 요코하마 트리엔날레 등에서 전시·공연되었습니다. 또한 화면 해설 자문 봉사자로 활동하며 예술 접근성과 포용적 예술 워크숍에 꾸준히 참여하고 있습니다.",
         "footerNote": "이 사이트는 접근성 표준을 따르며 키보드 탐색과 스크린 리더를 지원합니다."
       },
       "categories": {
